@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Produk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="detail-container">
+  <img id="gambar">
+  <h2 id="nama"></h2>
+  <p id="deskripsi"></p>
+  <p class="harga" id="harga"></p>
+
+  <div class="jumlah">
+    <button onclick="kurang()">-</button>
+    <span id="qty">1</span>
+    <button onclick="tambah()">+</button>
+  </div>
+
+  <button onclick="beli()">Beli Sekarang</button>
+  <br><br>
+  <a href="index.html">← Kembali</a>
+</div>
+
+<script>
+  const produk = new URLSearchParams(window.location.search).get("produk");
+
+  const data = {
+    mimic: {
+      nama: "Mimic",
+      harga: "Rp 2.000",
+      img: "img/mimic.png",
+      deskripsi:
+        "Setiap ±20 menit meniru kemampuan hewan lain di kebun pemain."
+    },
+    kitsune: {
+      nama: "Kitsune",
+      harga: "Rp 50.000",
+      img: "img/kitsune.png",
+      deskripsi:
+        "Mencuri dan menduplikasi tanaman pemain lain dengan Chakra."
+    }
+  };
+
+  const item = data[produk];
+
+  document.getElementById("nama").innerText = item.nama;
+  document.getElementById("harga").innerText = item.harga;
+  document.getElementById("gambar").src = item.img;
+  document.getElementById("deskripsi").innerText = item.deskripsi;
+
+  let qty = 1;
+
+  function tambah() {
+    qty++;
+    document.getElementById("qty").innerText = qty;
+  }
+
+  function kurang() {
+    if (qty > 1) {
+      qty--;
+      document.getElementById("qty").innerText = qty;
+    }
+  }
+
+  function beli() {
+    alert("Kamu membeli " + qty + " " + item.nama);
+  }
+</script>
+
+</body>
+</html>
